@@ -27,7 +27,7 @@ func main() {
 	} else if *attackmethod == "udp" {
 		udpFlood.DOS(*target, 6)
 	} else if *attackmethod == "SYN" {
-		synFlood.DOS(*target, *port, 1)
+		synFlood.DOS(*target, *port, 4)
 	} else {
 		print("Invalid attack type")
 		os.Exit(1)
