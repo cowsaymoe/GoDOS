@@ -14,22 +14,7 @@ var wg sync.WaitGroup
 
 // HTTPFlood is a function that sends a request to the specified URL
 // and returns the response time in milliseconds
-func HTTPflood() {
-	// Read in the website, request method, and size of the request body
-	var website string
-	var reqMethod string
-	var size int
-	var numRequests int
-	fmt.Print("Enter the website: ")
-	fmt.Scanln(&website)
-	fmt.Print("Enter the request method (GET or POST): ")
-	fmt.Scanln(&reqMethod)
-	if reqMethod == "POST" {
-		fmt.Print("Enter the size of the request body in MB: ")
-		fmt.Scanln(&size)
-	}
-	fmt.Print("Enter the number of requests: ")
-	fmt.Scanln(&numRequests)
+func HTTPflood(website string, reqMethod string, numRequests int, size int) {
 
 	// Generate a random request body with the specified size
 	body := generateRandomBody(size)

