@@ -56,8 +56,6 @@ func requestFlood(reqMethod string, website string, body *bytes.Buffer) {
 		}
 		defer resp.Body.Close()
 
-		// Print the response status and body
-		fmt.Println("Response status:", resp.Status)
 	} else if reqMethod == "POST" {
 		req, err := http.NewRequest("POST", website, body)
 		if err != nil {

