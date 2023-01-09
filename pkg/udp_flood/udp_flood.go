@@ -7,11 +7,11 @@ import (
 	"time"
 )
 
-func DOS(fullAddr string, threads int) error {
+func DOS(fullAddr string, threads int, duration int) error {
 	buf := make([]byte, 6666)
 
 	// run for 60 seconds
-	ticker := time.NewTicker(time.Duration(60) * time.Second)
+	ticker := time.NewTicker(time.Duration(duration) * time.Second)
 
 	//Establish udp
 	conn, err := net.Dial("udp", fullAddr)
