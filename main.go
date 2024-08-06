@@ -14,7 +14,7 @@ import (
 
 func main() {
 	attackmethod := flag.String("m", "MCPING", "Attack method")
-	target := flag.String("t", "34.121.53.126", "Target")
+	target := flag.String("t", "127.0.0.1", "Target")
 	port := flag.Int("p", 25565, "Port")
 	httpmethod := flag.String("ht", "GET", "HTTP method")
 	duration := flag.Int("d", 60, "Duration in seconds to run attack")
